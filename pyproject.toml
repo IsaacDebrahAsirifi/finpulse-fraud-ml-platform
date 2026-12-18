@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "finpulse-fraud-ml-platform"
+version = "0.1.0"
+description = "End-to-end machine learning platform for fraud detection"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+
+dependencies = []
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.11",
+]
