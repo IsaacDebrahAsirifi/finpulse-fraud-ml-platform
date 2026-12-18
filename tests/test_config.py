@@ -1,3 +1,5 @@
+from importlib.metadata import version
+
 from finpulse.config import PROJECT_NAME, PROJECT_VERSION
 
 
@@ -6,4 +8,4 @@ def test_project_name():
 
 
 def test_project_version():
-    assert PROJECT_VERSION == "0.1.0"
+    assert PROJECT_VERSION == version("finpulse-fraud-ml-platform")
