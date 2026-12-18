@@ -46,3 +46,6 @@ htmlcov/
 *.tfstate.*
 *.tfvars
 !*.tfvars.example
+
+# Local Docker overrides
+compose.override.yaml
