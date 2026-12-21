@@ -49,3 +49,6 @@ htmlcov/
 
 # Local Docker overrides
 compose.override.yaml
+
+# Generated data profiling reports
+profiling_report.json

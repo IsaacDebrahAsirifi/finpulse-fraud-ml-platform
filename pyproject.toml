@@ -10,7 +10,7 @@ description = "End-to-end machine learning platform for fraud detection"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 
-dependencies = []
+dependencies = ["pandas>=2.2,<3.0",]
 
 
 [tool.setuptools.packages.find]
