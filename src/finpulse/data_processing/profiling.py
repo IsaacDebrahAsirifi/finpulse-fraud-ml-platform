@@ -3,10 +3,15 @@
 import argparse
 import gzip
 import json
+import logging
 from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
+
+from finpulse.logging_config import configure_logging
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -98,17 +103,35 @@ def profile_dataset(path: Path, config: ProfileConfig) -> dict:
     }
 
 
+configure_logging()
+
+
 def main() -> None:
     """Profile the five configured files, one at a time."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("data/raw"))
     args = parser.parse_args()
+    reports = {}
+
     try:
-        reports = {
-            name: profile_dataset(args.data_dir / name, config)
-            for name, config in DATASETS.items()
-        }
+        for name, config in DATASETS.items():
+            logger.info("Starting profiling: %s", name)
+
+            report = profile_dataset(
+                args.data_dir / name,
+                config,
+            )
+
+            reports[name] = report
+
+            logger.info(
+                "Completed profiling: %s (%d records)",
+                name,
+                report["record_count"],
+            )
+
     except (OSError, ValueError) as error:
+        logger.error("Profiling failed: %s", error)
         parser.error(str(error))
     print(json.dumps(reports, indent=2))
 

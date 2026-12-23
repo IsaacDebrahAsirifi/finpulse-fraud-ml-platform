@@ -95,3 +95,13 @@ def test_cli(tmp_path, compressed, monkeypatch, capsys):
         "latest": None,
         "invalid_count": 0,
     }
+
+
+def test_missing_dataset(tmp_path):
+    missing_file = tmp_path / "missing.csv.gz"
+
+    with pytest.raises(FileNotFoundError):
+        profile_dataset(
+            missing_file,
+            ProfileConfig("txn_id"),
+        )
