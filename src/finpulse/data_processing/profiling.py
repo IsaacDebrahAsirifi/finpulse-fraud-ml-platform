@@ -81,6 +81,11 @@ def profile_dataset(path: Path, config: ProfileConfig) -> dict:
         "columns": frame.columns.tolist(),
         "dtypes": frame.dtypes.astype(str).to_dict(),
         "missing_counts": frame.isna().sum().to_dict(),
+        "missing_percentages": (
+            (frame.isna().sum() / len(frame) * 100).to_dict()
+            if len(frame) > 0
+            else {column: 0.0 for column in frame.columns}
+        ),
         "duplicate_rows": int(comparison.duplicated().sum()),
         "identifier": config.identifier,
         "duplicate_ids": int(frame[config.identifier].dropna().duplicated().sum()),

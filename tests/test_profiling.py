@@ -48,6 +48,9 @@ def test_csv_profile(compressed):
         "invalid_count": 1,
     }
     assert report["distributions"]["currency"] == {"USD": 3, "CAD": 1, "NA": 1}
+    assert report["missing_percentages"]["key"] == pytest.approx(33.333333)
+    assert report["missing_percentages"]["currency"] == pytest.approx(16.666667)
+    assert report["missing_percentages"]["amount"] == 0.0
 
 
 def test_nested_json(compressed):
