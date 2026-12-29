@@ -52,3 +52,9 @@ compose.override.yaml
 
 # Generated data profiling reports
 profiling_report.json
+
+# Runtime logs
+logs/
+*.log
+
+/reports/
