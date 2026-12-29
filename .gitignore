@@ -56,3 +56,5 @@ profiling_report.json
 # Runtime logs
 logs/
 *.log
+
+/reports/
