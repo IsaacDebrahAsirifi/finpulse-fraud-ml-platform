@@ -1,11 +1,14 @@
 """Validate engineered features against the FinPulse datasets."""
 
+import logging
+
 import numpy as np
 import pandas as pd
 
-from finpulse.feature_engineering.feature_pipeline import (
-    build_feature_dataset,
-)
+from finpulse.feature_engineering.feature_pipeline import build_feature_dataset
+from finpulse.logging_config import configure_logging
+
+logger = logging.getLogger(__name__)
 
 
 def main():
@@ -53,19 +56,19 @@ def main():
     ]
 
     # Verify that the ratios contain valid numerical values
-    assert np.isfinite(
-        features[ratio_columns].to_numpy(dtype=float)
-    ).all()
+    assert np.isfinite(features[ratio_columns].to_numpy(dtype=float)).all()
 
     # A seven-day window should contain at least as many
     # previous transactions as a 24-hour window.
-    assert (
-        features["txn_count_last_7d"]
-        >= features["txn_count_last_24h"]
-    ).all()
+    assert (features["txn_count_last_7d"] >= features["txn_count_last_24h"]).all()
 
     print("\nAll feature validation checks passed.")
 
 
 if __name__ == "__main__":
-    main()
+    configure_logging()
+    try:
+        main()
+    except Exception:
+        logger.exception("FinPulse feature validation failed")
+        raise
