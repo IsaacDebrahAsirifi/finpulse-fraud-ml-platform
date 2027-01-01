@@ -18,6 +18,7 @@ venv/
 data/raw/
 data/processed/
 data/interim/
+data/v2/
 
 # Models and experiment artifacts
 models/
